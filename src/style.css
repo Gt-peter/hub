@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+/* ───────────── Design tokens ───────────── */
+@theme {
+  --color-void: #050a14;
+  --color-abyss: #0a1224;
+  --color-panel: #0d1830;
+  --color-neon: #38bdf8;
+  --color-neon-soft: #7dd3fc;
+  --color-neon-cyan: #00f0ff;
+
+  --font-display: 'Orbitron', 'Noto Sans KR', system-ui, sans-serif;
+  --font-sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ───────────── Neon glow utilities ───────────── */
+@utility neon-text {
+  color: var(--color-neon-soft);
+  text-shadow:
+    0 0 4px rgb(125 211 252 / 0.8),
+    0 0 12px rgb(56 189 248 / 0.6),
+    0 0 28px rgb(0 240 255 / 0.35);
+}
+@utility neon-text-strong {
+  color: #e0f7ff;
+  text-shadow:
+    0 0 6px rgb(224 247 255 / 0.9),
+    0 0 16px rgb(56 189 248 / 0.9),
+    0 0 36px rgb(0 240 255 / 0.6),
+    0 0 64px rgb(0 240 255 / 0.3);
+}
+@utility neon-border {
+  border: 1px solid rgb(56 189 248 / 0.35);
+  box-shadow:
+    0 0 0 1px rgb(0 240 255 / 0.05) inset,
+    0 0 12px rgb(56 189 248 / 0.18),
+    0 0 32px rgb(0 240 255 / 0.08);
+}
+@utility neon-border-strong {
+  border: 1px solid rgb(125 211 252 / 0.8);
+  box-shadow:
+    0 0 0 1px rgb(0 240 255 / 0.2) inset,
+    0 0 18px rgb(56 189 248 / 0.5),
+    0 0 48px rgb(0 240 255 / 0.25);
+}
+@utility neon-glass {
+  background: linear-gradient(135deg, rgb(13 24 48 / 0.72), rgb(5 10 20 / 0.55));
+  backdrop-filter: blur(14px) saturate(140%);
+}
+@utility neon-line {
+  background: linear-gradient(90deg, transparent, var(--color-neon-cyan), transparent);
+  box-shadow: 0 0 10px var(--color-neon-cyan);
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    background: var(--color-void);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-slate-300 antialiased;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgb(56 189 248 / 0.12), transparent 60%),
+      radial-gradient(900px 500px at 110% 20%, rgb(0 240 255 / 0.08), transparent 60%),
+      linear-gradient(180deg, var(--color-void) 0%, var(--color-abyss) 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(56 189 248 / 0.35);
+    color: #fff;
+  }
+}
+
+/* 마우스 환경에서만 기본 커서 숨김 (터치에서는 그대로) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* 배경 그리드 */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgb(56 189 248 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(56 189 248 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

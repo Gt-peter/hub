@@ -1,0 +1,24 @@
+[
+  {
+    "id": "neon-weather",
+    "title": "Neon Weather",
+    "url": "https://example.com",
+    "description": "실시간 날씨 데이터를 네온 대시보드로 시각화한 웹 앱",
+    "startDate": "2026-09-01",
+    "deployDate": "2026-10-15",
+    "category": "Web App",
+    "thumbnail": "/thumbnails/neon-weather.png",
+    "animation_id": "neon-slide-warp"
+  },
+  {
+    "id": "pixel-forge",
+    "title": "Pixel Forge",
+    "url": "https://example.org",
+    "description": "브라우저에서 바로 쓰는 이미지 최적화·변환 도구",
+    "startDate": "2026-11-02",
+    "deployDate": "2026-12-10",
+    "category": "Tool",
+    "thumbnail": "/thumbnails/pixel-forge.png",
+    "animation_id": "cyber-flip"
+  }
+]
