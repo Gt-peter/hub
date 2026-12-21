@@ -4,6 +4,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { gsap, prefersReducedMotion } from '@/animations/gsap'
+import { introDelay } from '@/animations/loader'
 
 const props = withDefaults(defineProps<{ text: string; tag?: string; delay?: number; stagger?: number }>(), {
   tag: 'span',
@@ -24,7 +25,7 @@ onMounted(() => {
     duration: 0.9,
     ease: 'expo.out',
     stagger: props.stagger,
-    delay: props.delay,
+    delay: props.delay + introDelay(),
   })
 })
 onBeforeUnmount(() => tween?.revert())
