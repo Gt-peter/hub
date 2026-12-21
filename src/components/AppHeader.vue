@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
     class="neon-glass sticky top-0 z-50 border-b transition-[border-color,box-shadow] duration-300"
     :class="
       scrolled
-        ? 'border-neon/30 shadow-[0_8px_32px_-12px_rgba(0,240,255,0.35)]'
+        ? 'border-neon/30 shadow-[0_8px_32px_-12px_rgba(56,189,248,0.3)]'
         : 'border-neon/10'
     "
   >

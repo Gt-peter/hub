@@ -12,7 +12,7 @@ const stack = [
   { name: 'Vite', desc: '빠른 개발 서버와 번들링' },
   { name: 'TypeScript', desc: 'Project 인터페이스로 데이터 규격 고정' },
   { name: 'Vue Router', desc: '홈 / 소개 / 카테고리 3개 라우트' },
-  { name: 'GSAP + ScrollTrigger', desc: '스크롤 등장 · 클릭 전환 · 커서 · 불꽃놀이' },
+  { name: 'GSAP + ScrollTrigger', desc: '스크롤 등장 · 클릭 전환 · 커서 · 물결 · 밤벚꽃 파티클' },
   { name: 'Tailwind CSS', desc: '커스텀 네온 글로우 유틸리티' },
   { name: 'Playwright', desc: 'npm run capture 로 썸네일 자동 촬영' },
 ]
@@ -22,12 +22,13 @@ const tree = `src/
 ├── types/project.ts
 ├── animations/
 │   ├── registry.ts           ← animation_id → { scrollEnter, clickLoad }
+│   ├── loader.ts             ← 엔소 링 첫 로딩 화면
 │   └── effects/
 │       ├── neonSlideWarp.ts
 │       └── cyberFlipTransition.ts
-├── components/  AppHeader · CustomCursor · ProjectCard
+├── components/  AppHeader · CustomCursor · ProjectCard · SakuraParticles
 ├── views/       Home · About · Category
-└── App.vue                   ← 레이아웃 · 커서 · BFCache 복구`
+└── App.vue                   ← 레이아웃 · 벚꽃 배경 · 커서 · BFCache 복구`
 
 const sample = `{
   "id": "my-new-app",
