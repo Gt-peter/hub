@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 공통 레이아웃
- *  - 밤벚꽃 파티클 배경 / 헤더 / 라우터 뷰 / 푸터 / 커스텀 커서
+ *  - 별·초승달·밤바다 배경 / 헤더 / 라우터 뷰 / 푸터 / 커스텀 커서
  *  - BFCache 복구: 외부 사이트로 이동했다가 '뒤로가기'로 돌아오면
  *    clickLoad 로 확대·투명해진 카드와 전환 오버레이가 그대로 얼어 있으므로
  *    pageshow(persisted) 시점에 인라인 스타일과 ScrollTrigger 를 초기화한다.
@@ -10,7 +10,7 @@ import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import CustomCursor from '@/components/CustomCursor.vue'
-import SakuraParticles from '@/components/SakuraParticles.vue'
+import NightSeaBackground from '@/components/NightSeaBackground.vue'
 import { gsap, ScrollTrigger } from '@/animations/gsap'
 import { removeOverlays } from '@/animations/effects/shared'
 
@@ -37,7 +37,7 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
 </script>
 
 <template>
-  <SakuraParticles />
+  <NightSeaBackground />
   <div class="relative z-[1] flex min-h-screen flex-col">
     <AppHeader />
     <main class="flex-1">
@@ -47,8 +47,8 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
         </Transition>
       </RouterView>
     </main>
-    <footer class="border-t border-neon/10 py-8 text-center font-mono text-[11px] tracking-[0.3em] text-slate-600">
-      NEON HUB · <span class="text-sakura-soft/70">夜桜</span> · BUILT WITH VUE 3 + GSAP
+    <footer class="border-t border-neon/10 py-8 text-center font-meta text-[11px] tracking-[0.3em] text-slate-600">
+      NEON HUB · <span class="star-text">✦</span> · BUILT WITH VUE 3 + GSAP
     </footer>
     <CustomCursor />
   </div>
