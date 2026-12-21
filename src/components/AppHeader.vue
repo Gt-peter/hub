@@ -71,10 +71,10 @@ onBeforeUnmount(() => {
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
       <RouterLink to="/" class="group flex shrink-0 items-center gap-2" aria-label="NEON HUB 홈">
         <span
-          class="grid h-8 w-8 place-items-center rounded-lg neon-border font-serif-yozakura text-base font-bold text-neon-cyan transition group-hover:neon-border-strong"
+          class="grid h-8 w-8 place-items-center rounded-full neon-border font-bubble text-base font-semibold text-neon-cyan transition group-hover:neon-border-strong"
           >N</span
         >
-        <span class="hidden font-serif-yozakura text-xl font-bold tracking-[0.2em] neon-text sm:inline">NEON HUB</span>
+        <span class="hidden font-round text-xl font-bold tracking-[0.15em] neon-text sm:inline">NEON HUB</span>
       </RouterLink>
 
       <nav ref="navRef" class="relative flex items-center gap-1 sm:gap-2" aria-label="주 메뉴">
@@ -83,10 +83,10 @@ onBeforeUnmount(() => {
           :key="link.to"
           :to="link.to"
           :data-active="isActive(link.to)"
-          class="relative rounded-md px-2.5 py-2 font-sans-clean text-xs font-medium transition-colors sm:px-4 sm:text-sm"
+          class="relative rounded-full px-2.5 py-2 font-round text-xs font-bold tracking-wide transition-colors sm:px-4 sm:text-sm"
           :class="isActive(link.to) ? 'neon-text' : 'text-slate-400 hover:text-neon-soft'"
         >
-          <span class="hidden font-mono-cyber text-[10px] tracking-[0.25em] text-neon/50 sm:block">{{
+          <span class="hidden font-meta text-[10px] font-bold tracking-[0.25em] text-neon/50 sm:block">{{
             link.en
           }}</span>
           {{ link.label }}

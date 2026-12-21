@@ -1,88 +1,74 @@
 @import 'tailwindcss';
 
-/* ───────────── Design tokens · Neo-Yozakura Neon ───────────── */
+/* ───────────── Design tokens · Starry Crescent Night Sea ───────────── */
 @theme {
-  /* 깊은 봄 밤하늘 */
-  --color-void: #060913;
-  --color-abyss: #0c1326;
-  --color-panel: #101a33;
+  /* 밤하늘 & 심해 */
+  --color-void: #020617;
+  --color-abyss: #071327;
+  --color-panel: #0b1a33;
 
-  /* 주 색상: 연한 파랑 네온 (달빛) */
+  /* 주 네온: 달빛 · 윤슬 */
   --color-neon: #38bdf8;
   --color-neon-soft: #7dd3fc;
-  /* 기존 클래스명 호환용: 가장 밝은 달빛 하이라이트 */
+  /* 별빛 포인트 (기존 클래스명 호환: neon-cyan = 은은한 시안) */
   --color-neon-cyan: #bae6fd;
+  --color-star: #f8fafc;
 
-  /* 보조 포인트: 밤벚꽃 핑크 네온 */
-  --color-sakura: #f472b6;
-  --color-sakura-soft: #fda4af;
+  /* ───── 동글동글 타이포그래피 ───── */
+  /* 제목 · 헤더 메뉴 · 카드 타이틀 */
+  --font-round: 'Quicksand', 'NanumSquareRound', sans-serif;
+  /* 숫자 · 로고 등 통통한 포인트 */
+  --font-bubble: 'Fredoka', 'NanumSquareRound', sans-serif;
+  /* 본문 */
+  --font-body: 'Nunito', 'NanumSquareRound', sans-serif;
+  /* 날짜 · 태그 · 카운터 같은 메타데이터 (둥근 서체 + 고정폭 숫자) */
+  --font-meta: 'Nunito', 'NanumSquareRound', sans-serif;
+  /* 코드 블록 (트리 문자 정렬용, 시스템 고정폭) */
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* ───── 한·일·영 타이포그래피 ───── */
-  /* 제목: 영문은 Cormorant Garamond, 일본어는 Shippori Mincho, 한글은 Noto Serif KR 로 자연스럽게 폴백 */
-  --font-serif-yozakura: 'Cormorant Garamond', 'Shippori Mincho', 'Noto Serif KR', serif;
-  /* 본문·버튼: 한글/영문은 Pretendard, 일본어는 Noto Sans JP */
-  --font-sans-clean: 'Pretendard', 'Noto Sans JP', sans-serif;
-  /* 메타데이터·날짜·태그·카운터 */
-  --font-mono-cyber: 'JetBrains Mono', monospace;
-
-  /* 기존 클래스(font-display / font-sans / font-mono) 호환 별칭 */
-  --font-display: var(--font-serif-yozakura);
-  --font-sans: var(--font-sans-clean);
-  --font-mono: var(--font-mono-cyber);
+  /* Tailwind 기본 클래스 호환 */
+  --font-display: var(--font-round);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-meta);
 }
 
-/* ───────────── Neon glow utilities ───────────── */
+/* ───────────── 네온 · 달빛 유틸리티 ───────────── */
+/* 제목과 주요 강조 텍스트용 은은한 연한 파랑 발광 */
+@utility moon-glow {
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
 @utility neon-text {
   color: var(--color-neon-soft);
-  text-shadow:
-    0 0 4px rgb(125 211 252 / 0.8),
-    0 0 12px rgb(56 189 248 / 0.55),
-    0 0 28px rgb(56 189 248 / 0.3);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
 }
 @utility neon-text-strong {
-  color: #eaf7ff;
+  color: var(--color-star);
   text-shadow:
-    0 0 6px rgb(234 247 255 / 0.9),
-    0 0 16px rgb(125 211 252 / 0.9),
-    0 0 36px rgb(56 189 248 / 0.6),
-    0 0 64px rgb(244 114 182 / 0.22);
+    0 0 12px rgba(56, 189, 248, 0.55),
+    0 0 32px rgba(125, 211, 252, 0.3);
 }
-/* 밤벚꽃 간판: 세리프 제목용 은은한 연한 파랑 네온 발광 (font-serif-yozakura + tracking-wider 와 함께) */
-@utility yozakura-title {
+@utility star-text {
+  color: var(--color-neon-cyan);
   text-shadow:
-    0 0 1px rgb(224 242 254 / 0.6),
-    0 0 10px rgb(125 211 252 / 0.45),
-    0 0 26px rgb(56 189 248 / 0.22);
-}
-
-@utility sakura-text {
-  color: var(--color-sakura-soft);
-  text-shadow:
-    0 0 4px rgb(253 164 175 / 0.8),
-    0 0 14px rgb(244 114 182 / 0.55),
-    0 0 30px rgb(244 114 182 / 0.3);
+    0 0 6px rgba(248, 250, 252, 0.6),
+    0 0 14px rgba(186, 230, 253, 0.45);
 }
 @utility neon-border {
-  border: 1px solid rgb(125 211 252 / 0.3);
-  box-shadow:
-    0 0 0 1px rgb(125 211 252 / 0.05) inset,
-    0 0 12px rgb(56 189 248 / 0.16),
-    0 0 32px rgb(56 189 248 / 0.07);
+  border: 1px solid rgb(56 189 248 / 0.3);
+  box-shadow: 0 0 18px rgb(56 189 248 / 0.08);
 }
 @utility neon-border-strong {
-  border: 1px solid rgb(125 211 252 / 0.8);
+  border: 1px solid rgb(125 211 252 / 0.65);
   box-shadow:
-    0 0 0 1px rgb(186 230 253 / 0.2) inset,
-    0 0 18px rgb(56 189 248 / 0.45),
-    0 0 48px rgb(56 189 248 / 0.2),
-    0 0 72px rgb(244 114 182 / 0.12);
+    0 0 24px rgb(56 189 248 / 0.3),
+    0 0 60px rgb(125 211 252 / 0.15);
 }
 @utility neon-glass {
-  background: linear-gradient(160deg, rgb(16 26 51 / 0.62), rgb(6 9 19 / 0.48));
-  backdrop-filter: blur(14px) saturate(140%);
+  background: rgb(8 47 73 / 0.3); /* sky-950/30 */
+  backdrop-filter: blur(12px) saturate(130%);
 }
 @utility neon-line {
-  background: linear-gradient(90deg, transparent, var(--color-neon-soft), var(--color-sakura-soft), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-neon-soft), var(--color-star), transparent);
   box-shadow: 0 0 10px var(--color-neon);
 }
 
@@ -94,21 +80,20 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans-clean text-slate-300 antialiased;
+    @apply font-body text-slate-300 antialiased;
     min-height: 100vh;
-    background:
-      /* 한지(Washi) 섬유 노이즈 */
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.9  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23w)' opacity='0.09'/></svg>"),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.75  0 0 0 0 0.85  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.035'/></svg>"),
-      /* 달빛 + 벚꽃 아지랑이 */
-      radial-gradient(900px 520px at 82% -8%, rgb(125 211 252 / 0.14), transparent 62%),
-      radial-gradient(800px 480px at -8% 35%, rgb(244 114 182 / 0.07), transparent 60%),
-      radial-gradient(1000px 600px at 50% 120%, rgb(56 189 248 / 0.08), transparent 60%),
-      linear-gradient(180deg, var(--color-void) 0%, var(--color-abyss) 100%);
+    /* 실제 별·달·바다는 NightSeaBackground.vue 가 그린다. 여기는 기본 그라데이션만 */
+    background: linear-gradient(180deg, var(--color-void) 0%, #04102a 55%, var(--color-abyss) 100%);
     background-attachment: fixed;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-round tracking-wide;
+  }
   ::selection {
-    background: rgb(244 114 182 / 0.35);
+    background: rgb(56 189 248 / 0.35);
     color: #fff;
   }
 }
@@ -121,12 +106,13 @@
   }
 }
 
-/* 배경 격자 → 쇼지(障子) 창살 패턴 */
+/* 수면 물결 라인 패턴 (히어로·플레이스홀더 장식) */
 .cyber-grid {
-  background-image:
-    linear-gradient(rgb(125 211 252 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(125 211 252 / 0.07) 1px, transparent 1px);
-  background-size: 36px 64px;
+  background-image: repeating-radial-gradient(
+    ellipse 120% 40% at 50% 120%,
+    transparent 0 22px,
+    rgb(125 211 252 / 0.06) 22px 23px
+  );
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 

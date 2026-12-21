@@ -57,7 +57,8 @@ npm run capture -- --skip-existing # 이미 있는 파일은 건너뜀
 - 뒤로가기(BFCache): `App.vue` 의 `pageshow` 핸들러가 전환 오버레이 제거, 카드 `clearProps: "all"`, `ScrollTrigger.refresh()` 수행.
 - `prefers-reduced-motion` 환경에서는 페이드만 하고 클릭 시 즉시 이동합니다.
 - 커스텀 커서는 마우스(정밀 포인터) 환경에서만 켜지고, 클릭 물결 효과는 터치에서도 동작합니다.
-- 테마: 사이버 밤벚꽃(Neo-Yozakura Neon). 배경 꽃잎은 `SakuraParticles.vue`, 첫 로딩 엔소 링은 `index.html` + `animations/loader.ts`.
+- 테마: 별이 빛나는 초승달 밤바다(Starry Crescent Night Sea). 별·초승달·윤슬 배경은 `NightSeaBackground.vue`, 첫 로딩 초승달·물결 링은 `index.html` + `animations/loader.ts`.
+- 폰트: 제목 Quicksand/Fredoka + 나눔스퀘어라운드, 본문 Nunito + 나눔스퀘어라운드 (`font-round`, `font-bubble`, `font-body`, `font-meta`).
 
 ## 배포 시 주의
 

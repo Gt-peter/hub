@@ -1,24 +1,26 @@
 <script setup lang="ts">
 /**
- * 밤벚꽃 네온 커서
+ * 밤바다 별빛 커서
  *  - 테두리 링 없이, 달빛처럼 은은하게 빛나는 점(dot) 하나만 gsap.quickTo 로 부드럽게 추적
- *  - 움직이면 미세한 꽃잎 / 빛 잔상이 흩날리며 아래로 살짝 떨어져 사라짐
- *  - a / button / [data-cursor-hover] 위에서는 점이 커지며 벚꽃 핑크로 물듦
- *  - 클릭(포인터다운) 좌표에서 수면에 번지는 듯한 잔잔한 물결(동심원 리플)
+ *  - 움직이면 뒤로 작은 별가루(Stardust)와 물방울 링이 부드럽게 따라오다 사라짐
+ *  - a / button / [data-cursor-hover] 위에서는 점이 커지며 더 밝게 빛남
+ *  - 클릭(포인터다운): 수면에 돌을 던진 듯 연한 파랑 네온 파동이 동심원으로 퍼지고,
+ *    작은 별빛 파티클이 위로 튀어 올랐다가 중력으로 떨어지며 사라짐
  *  - 터치(정밀 포인터 없음) 환경에서는 커서 추적 비활성화 (물결은 유지)
  */
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { gsap, prefersReducedMotion } from '@/animations/gsap'
 
 const HOVER_SELECTOR = 'a, button, [role="button"], [data-cursor-hover], input, select, textarea, label'
-const TRAIL_COLORS = ['#7DD3FC', '#FDA4AF', '#BAE6FD', '#F472B6']
-/** 물결 한 겹씩: 연한 파랑 → 벚꽃 → 달빛 화이트 */
+const STAR_COLORS = ['#F8FAFC', '#BAE6FD', '#7DD3FC', '#F8FAFC']
+/** 파동 한 겹씩: 연한 파랑 → 시안 → 별빛 화이트 */
 const RIPPLE_LAYERS = [
-  { rgb: '125, 211, 252', radius: 70, delay: 0, width: 1.6 },
-  { rgb: '253, 164, 175', radius: 105, delay: 0.16, width: 1.2 },
-  { rgb: '224, 242, 254', radius: 140, delay: 0.34, width: 0.9 },
+  { rgb: '56, 189, 248', radius: 72, delay: 0, width: 1.8 },
+  { rgb: '125, 211, 252', radius: 108, delay: 0.15, width: 1.3 },
+  { rgb: '186, 230, 253', radius: 146, delay: 0.32, width: 0.9 },
 ] as const
 
+/** 별가루 · 별빛 파티클 */
 interface Speck {
   x: number
   y: number
@@ -26,8 +28,9 @@ interface Speck {
   rot: number
   color: string
   alpha: number
-  petal: boolean
+  star: boolean // true 면 4갈래 별 모양, false 면 둥근 점
 }
+/** 파동 / 물방울 링 */
 interface Ripple {
   x: number
   y: number
@@ -35,6 +38,7 @@ interface Ripple {
   alpha: number
   rgb: string
   width: number
+  flat: number // 세로 납작함 (수면 원근)
 }
 interface Glow {
   x: number
@@ -69,13 +73,15 @@ function resizeCanvas() {
   ctx?.setTransform(dpr, 0, 0, dpr, 0, 0)
 }
 
-function drawPetal(c: CanvasRenderingContext2D, s: number) {
+/** 4갈래 반짝이는 별 */
+function drawStar(c: CanvasRenderingContext2D, s: number) {
+  const i = s * 0.28
   c.beginPath()
-  c.moveTo(0, s)
-  c.bezierCurveTo(-s * 0.9, s * 0.4, -s * 0.8, -s * 0.7, -s * 0.28, -s)
-  c.lineTo(0, -s * 0.66)
-  c.lineTo(s * 0.28, -s)
-  c.bezierCurveTo(s * 0.8, -s * 0.7, s * 0.9, s * 0.4, 0, s)
+  c.moveTo(0, -s)
+  c.quadraticCurveTo(i, -i, s, 0)
+  c.quadraticCurveTo(i, i, 0, s)
+  c.quadraticCurveTo(-i, i, -s, 0)
+  c.quadraticCurveTo(-i, -i, 0, -s)
   c.closePath()
   c.fill()
 }
@@ -98,11 +104,11 @@ function draw() {
     c.fill()
   }
 
-  // 동심원 물결 (수면 위에서 보는 듯 살짝 납작하게)
+  // 동심원 파동 · 물방울 링 (수면 위에서 보는 듯 살짝 납작하게)
   for (const r of ripples) {
     c.save()
     c.translate(r.x, r.y)
-    c.scale(1, 0.86)
+    c.scale(1, r.flat)
     c.beginPath()
     c.arc(0, 0, r.r, 0, Math.PI * 2)
     c.restore()
@@ -115,17 +121,17 @@ function draw() {
   }
   c.shadowBlur = 0
 
-  // 꽃잎 / 빛 잔상
+  // 별가루 / 별빛 파티클
   for (const s of specks) {
     c.globalAlpha = s.alpha
     c.fillStyle = s.color
-    if (s.petal) {
+    if (s.star) {
       c.save()
       c.translate(s.x, s.y)
       c.rotate(s.rot)
-      c.shadowBlur = 6
+      c.shadowBlur = 8
       c.shadowColor = s.color
-      drawPetal(c, s.size)
+      drawStar(c, s.size)
       c.restore()
     } else {
       c.shadowBlur = 8
@@ -152,45 +158,86 @@ function stopTicker() {
   ctx?.clearRect(0, 0, innerWidth, innerHeight)
 }
 
-/* ───────── 클릭: 잔잔한 물결 ───────── */
-function ripple(x: number, y: number) {
-  const glow: Glow = { x, y, r: 6, alpha: 0.28 }
+/* ───────── 클릭: 수면 파동 + 튀어 오르는 별빛 ───────── */
+function splash(x: number, y: number) {
+  const glow: Glow = { x, y, r: 6, alpha: 0.32 }
   glows.add(glow)
-  gsap.to(glow, { r: 46, alpha: 0, duration: 1.1, ease: 'sine.out', onComplete: () => void glows.delete(glow) })
+  gsap.to(glow, { r: 52, alpha: 0, duration: 1.1, ease: 'sine.out', onComplete: () => void glows.delete(glow) })
 
   for (const layer of RIPPLE_LAYERS) {
-    const r: Ripple = { x, y, r: 4, alpha: 0, rgb: layer.rgb, width: layer.width }
+    const r: Ripple = { x, y, r: 4, alpha: 0, rgb: layer.rgb, width: layer.width, flat: 0.62 }
     ripples.add(r)
     gsap
       .timeline({ delay: layer.delay, onComplete: () => void ripples.delete(r) })
       .to(r, { r: layer.radius, duration: 1.6, ease: 'sine.out' }, 0)
-      .to(r, { alpha: 0.55, duration: 0.18, ease: 'sine.out' }, 0)
+      .to(r, { alpha: 0.65, duration: 0.16, ease: 'sine.out' }, 0)
       .to(r, { alpha: 0, width: 0.2, duration: 1.35, ease: 'sine.in' }, 0.22)
+  }
+
+  // 별빛 파티클: 위쪽 부채꼴로 튀어 올랐다가 중력으로 떨어짐
+  const count = gsap.utils.random(9, 14, 1)
+  for (let i = 0; i < count; i++) {
+    const angle = gsap.utils.random(-Math.PI * 0.92, -Math.PI * 0.08)
+    const dist = gsap.utils.random(36, 92)
+    const dx = Math.cos(angle) * dist
+    const peak = Math.sin(angle) * dist
+    const fall = gsap.utils.random(40, 80)
+    const dur = gsap.utils.random(0.9, 1.3)
+    const s: Speck = {
+      x,
+      y,
+      size: gsap.utils.random(2, 4.2),
+      rot: gsap.utils.random(0, Math.PI / 2),
+      color: STAR_COLORS[i % STAR_COLORS.length]!,
+      alpha: 1,
+      star: Math.random() < 0.6,
+    }
+    specks.add(s)
+    gsap
+      .timeline({ onComplete: () => void specks.delete(s) })
+      .to(s, { x: x + dx, rot: s.rot + gsap.utils.random(-1.5, 1.5), duration: dur, ease: 'power1.out' }, 0)
+      .to(s, { y: y + peak, duration: dur * 0.42, ease: 'power2.out' }, 0)
+      .to(s, { y: y + peak + fall, duration: dur * 0.58, ease: 'power2.in' }, dur * 0.42)
+      .to(s, { alpha: 0, size: s.size * 0.4, duration: dur * 0.5, ease: 'power1.in' }, dur * 0.5)
   }
   startTicker()
 }
 
-/* ───────── 이동: 꽃잎 / 빛 잔상 ───────── */
+/* ───────── 이동: 별가루 + 물방울 링 ───────── */
+let trailCount = 0
 function emitTrail(x: number, y: number) {
-  const petal = Math.random() < 0.45
+  trailCount++
+  // 4번에 1번은 작은 물방울 링
+  if (trailCount % 4 === 0) {
+    const r: Ripple = { x, y, r: 2, alpha: 0.5, rgb: '125, 211, 252', width: 1, flat: 1 }
+    ripples.add(r)
+    gsap.to(r, {
+      r: gsap.utils.random(9, 14),
+      alpha: 0,
+      width: 0.3,
+      duration: 0.9,
+      ease: 'sine.out',
+      onComplete: () => void ripples.delete(r),
+    })
+  }
+  const star = Math.random() < 0.35
   const s: Speck = {
-    x: x + gsap.utils.random(-6, 6),
-    y: y + gsap.utils.random(-6, 6),
-    size: petal ? gsap.utils.random(2.6, 4.2) : gsap.utils.random(1.6, 3),
-    rot: gsap.utils.random(0, Math.PI * 2),
-    color: TRAIL_COLORS[gsap.utils.random(0, TRAIL_COLORS.length - 1, 1)]!,
-    alpha: petal ? 0.7 : 0.8,
-    petal,
+    x: x + gsap.utils.random(-5, 5),
+    y: y + gsap.utils.random(-5, 5),
+    size: star ? gsap.utils.random(2.2, 3.6) : gsap.utils.random(1.2, 2.4),
+    rot: gsap.utils.random(0, Math.PI / 2),
+    color: STAR_COLORS[gsap.utils.random(0, STAR_COLORS.length - 1, 1)]!,
+    alpha: star ? 0.85 : 0.7,
+    star,
   }
   specks.add(s)
-  const duration = gsap.utils.random(0.8, 1.3)
   gsap.to(s, {
-    x: s.x + gsap.utils.random(-14, 14),
-    y: s.y + gsap.utils.random(14, 30), // 살짝 아래로 흩날림
-    rot: s.rot + gsap.utils.random(-2, 2),
+    x: s.x + gsap.utils.random(-10, 10),
+    y: s.y + gsap.utils.random(6, 18), // 살짝 가라앉듯
+    rot: s.rot + gsap.utils.random(-1.2, 1.2),
     alpha: 0,
-    size: s.size * 0.5,
-    duration,
+    size: s.size * 0.4,
+    duration: gsap.utils.random(0.7, 1.1),
     ease: 'power1.out',
     onComplete: () => void specks.delete(s),
   })
@@ -206,7 +253,7 @@ onMounted(async () => {
 
   const onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0 || prefersReducedMotion()) return
-    ripple(e.clientX, e.clientY)
+    splash(e.clientX, e.clientY)
     if (enabled.value && dotRef.value) {
       const base = hovering ? 2.2 : 1
       gsap.fromTo(dotRef.value, { scale: base * 0.6 }, { scale: base, duration: 0.5, ease: 'sine.out' })
@@ -241,7 +288,7 @@ onMounted(async () => {
       dotY(e.clientY)
 
       // 일정 거리마다 잔상 1개 (과도한 생성 방지)
-      if (!reduced && Math.hypot(e.clientX - lastX, e.clientY - lastY) > 16) {
+      if (!reduced && Math.hypot(e.clientX - lastX, e.clientY - lastY) > 14) {
         lastX = e.clientX
         lastY = e.clientY
         emitTrail(e.clientX, e.clientY)
@@ -295,18 +342,15 @@ onBeforeUnmount(() => cleanup?.())
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: radial-gradient(circle, #ffffff 0%, #e0f2fe 45%, #7dd3fc 100%);
+  background: radial-gradient(circle, #ffffff 0%, #f8fafc 40%, #7dd3fc 100%);
   box-shadow:
     0 0 6px rgb(125 211 252 / 0.9),
     0 0 16px rgb(56 189 248 / 0.45);
-  transition:
-    background 0.3s,
-    box-shadow 0.3s;
+  transition: box-shadow 0.3s;
 }
 .cursor-dot.is-hover {
-  background: radial-gradient(circle, #ffffff 0%, #ffe4ec 40%, #fda4af 100%);
   box-shadow:
-    0 0 6px rgb(253 164 175 / 0.9),
-    0 0 16px rgb(244 114 182 / 0.55);
+    0 0 8px rgb(248 250 252 / 0.9),
+    0 0 22px rgb(56 189 248 / 0.7);
 }
 </style>
