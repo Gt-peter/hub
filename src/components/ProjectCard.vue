@@ -116,19 +116,19 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
       <!-- 쇼지 + 달빛 플레이스홀더 -->
       <div v-else class="placeholder relative grid h-full w-full place-items-center">
         <div class="shoji-lattice absolute inset-0" />
-        <span class="relative font-display text-5xl font-black tracking-widest neon-text-strong">{{ initials }}</span>
-        <span class="absolute bottom-3 left-4 font-mono text-[10px] tracking-[0.3em] text-neon/60">月明かり · PREVIEW</span>
+        <span class="relative font-serif-yozakura text-6xl font-bold tracking-widest neon-text-strong">{{ initials }}</span>
+        <span class="absolute bottom-3 left-4 font-mono-cyber text-[10px] tracking-[0.3em] text-neon/60"><span class="font-serif-yozakura text-[12px] tracking-[0.3em] text-sakura-soft/70" lang="ja">月明かり</span> · PREVIEW</span>
       </div>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-transparent" />
 
       <span
-        class="absolute top-3 rounded-full border border-neon/40 bg-void/70 px-3 py-1 font-mono text-[11px] tracking-wider text-neon-soft backdrop-blur transition-colors duration-300 group-hover:border-sakura-soft/60 group-hover:text-sakura-soft"
+        class="absolute top-3 rounded-full border border-neon/40 bg-void/70 px-3 py-1 font-mono-cyber text-[11px] tracking-wider text-neon-soft backdrop-blur transition-colors duration-300 group-hover:border-sakura-soft/60 group-hover:text-sakura-soft"
         :class="side === 'right' ? 'left-3' : 'right-3'"
         >{{ project.category }}</span
       >
       <span
         v-if="isUpcoming"
-        class="absolute top-3 animate-pulse rounded-full border border-sakura/70 bg-sakura/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-sakura-soft backdrop-blur"
+        class="absolute top-3 animate-pulse rounded-full border border-sakura/70 bg-sakura/10 px-3 py-1 font-mono-cyber text-[11px] font-semibold tracking-wider text-sakura-soft backdrop-blur"
         :class="side === 'right' ? 'right-3' : 'left-3'"
         >COMING SOON</span
       >
@@ -138,7 +138,7 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
     <div class="relative z-20 space-y-3 p-5 sm:p-6">
       <div class="shoji-lattice shoji-lattice--body pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div class="flex items-start justify-between gap-3">
-        <h3 class="font-display text-xl font-bold tracking-wide text-slate-100 transition group-hover:neon-text">
+        <h3 class="font-serif-yozakura text-2xl font-semibold tracking-wider text-slate-100 yozakura-title transition group-hover:text-neon-soft">
           {{ project.title }}
         </h3>
         <span
@@ -147,8 +147,8 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
           >↗</span
         >
       </div>
-      <p class="text-sm leading-relaxed text-slate-400">{{ project.description }}</p>
-      <dl class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-neon/10 pt-3 font-mono text-[11px] text-slate-500">
+      <p class="font-sans-clean text-sm leading-relaxed text-slate-400">{{ project.description }}</p>
+      <dl class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-neon/10 pt-3 font-mono-cyber text-[11px] text-slate-500">
         <div class="flex gap-1.5">
           <dt class="text-neon/60">START</dt>
           <dd>{{ formatDate(project.startDate) }}</dd>

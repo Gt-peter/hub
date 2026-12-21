@@ -62,8 +62,20 @@ export function dismissInitialLoader(): void {
     loader.style.setProperty('-webkit-mask-image', m)
   }
 
+  const percent = document.getElementById('il-percent')
   const tl = gsap.timeline({ delay: wait, onComplete: () => loader.remove() })
-  tl.to(label, { autoAlpha: 0, duration: 0.3 }, 0)
+  if (percent) {
+    // 인라인 카운터를 넘겨받아, 화면이 열리기 직전 100% 에 닿도록 이어서 센다
+    percent.dataset.done = '1'
+    const counter = { v: parseInt(percent.textContent ?? '0', 10) || 0 }
+    gsap.to(counter, {
+      v: 100,
+      duration: Math.max(wait, 0.25),
+      ease: 'power1.out',
+      onUpdate: () => void (percent.textContent = `${Math.round(counter.v)}%`),
+    })
+  }
+  tl.to(label, { autoAlpha: 0, duration: 0.3 }, 0.15)
     // 링이 밝게 한 번 맥동
     .to(rings, { scale: 1.08, transformOrigin: '50% 50%', duration: 0.35, ease: 'sine.out' }, 0)
     .to(moon, { opacity: 0.9, scale: 1.25, duration: 0.35, ease: 'sine.out' }, 0)

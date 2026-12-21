@@ -47,8 +47,8 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', onPageShow))
         </Transition>
       </RouterView>
     </main>
-    <footer class="border-t border-neon/10 py-8 text-center font-mono text-[11px] tracking-[0.3em] text-slate-600">
-      NEON HUB · <span class="text-sakura-soft/70">夜桜</span> · BUILT WITH VUE 3 + GSAP
+    <footer class="border-t border-neon/10 py-8 text-center font-mono-cyber text-[11px] tracking-[0.3em] text-slate-600">
+      NEON HUB · <span class="font-serif-yozakura text-[13px] text-sakura-soft/70" lang="ja">夜桜</span> · BUILT WITH VUE 3 + GSAP
     </footer>
     <CustomCursor />
   </div>

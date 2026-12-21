@@ -61,8 +61,8 @@ onBeforeUnmount(() => ctx?.revert())
 <template>
   <div class="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
     <header class="mb-10">
-      <p class="font-mono text-xs tracking-[0.4em] text-neon/70">FILTER BY CATEGORY</p>
-      <h1 class="mt-3 font-display text-3xl font-black tracking-wider text-slate-100 sm:text-5xl">
+      <p class="font-mono-cyber text-xs tracking-[0.4em] text-neon/70">FILTER BY CATEGORY</p>
+      <h1 class="mt-3 font-serif-yozakura text-4xl font-bold tracking-wider text-slate-100 yozakura-title sm:text-6xl">
         카테고리 별 <span class="neon-text-strong">프로젝트</span>
       </h1>
     </header>
@@ -74,7 +74,7 @@ onBeforeUnmount(() => ctx?.revert())
         type="button"
         role="tab"
         :aria-selected="active === tab.key"
-        class="flex items-center gap-2 rounded-full px-4 py-2 font-mono text-sm transition-all duration-300"
+        class="flex items-center gap-2 rounded-full px-4 py-2 font-sans-clean text-sm font-medium transition-all duration-300"
         :class="
           active === tab.key
             ? 'neon-border-strong bg-neon/10 neon-text'
@@ -84,7 +84,7 @@ onBeforeUnmount(() => ctx?.revert())
       >
         {{ tab.label }}
         <span
-          class="rounded-full px-1.5 text-[11px]"
+          class="rounded-full px-1.5 font-mono-cyber text-[11px]"
           :class="active === tab.key ? 'bg-neon-cyan/20 text-neon-cyan' : 'bg-white/5 text-slate-500'"
           >{{ tab.count }}</span
         >

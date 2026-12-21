@@ -88,35 +88,38 @@ onBeforeUnmount(() => mm?.revert())
       <!-- 봄밤의 달 -->
       <div class="hero-moon pointer-events-none absolute right-[8%] top-10 h-24 w-24 sm:h-36 sm:w-36" aria-hidden="true" />
       <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-20 text-center sm:px-6 sm:pt-28">
-        <p class="mb-5 font-mono text-xs tracking-[0.4em] text-neon/70">
-          PORTFOLIO &amp; PROJECT HUB · <span class="sakura-text">夜桜</span> · v2
+        <p class="mb-5 font-mono-cyber text-xs tracking-[0.4em] text-neon/70">
+          PORTFOLIO &amp; PROJECT HUB · <span class="font-serif-yozakura text-sm tracking-[0.3em] sakura-text">夜桜</span> · v2
         </p>
-        <h1 class="font-display text-4xl font-black leading-tight tracking-wider sm:text-6xl md:text-7xl">
+        <h1 class="font-serif-yozakura text-5xl font-bold leading-tight tracking-wider yozakura-title sm:text-7xl md:text-8xl">
           <SplitText text="NEON" class="neon-text-strong" />
           <SplitText text=" PROJECT HUB" class="text-slate-100" :delay="0.2" />
         </h1>
+        <p class="mt-4 font-serif-yozakura text-lg font-bold tracking-[0.5em] sakura-text sm:text-xl" lang="ja">
+          夜桜のプロジェクト・ハブ
+        </p>
         <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
           배포한 웹 프로젝트를 한곳에 모았습니다. 카드를 클릭하면 전환 애니메이션과 함께 해당 사이트로 이동합니다.
         </p>
 
         <div class="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
           <div class="rounded-xl neon-glass neon-border px-3 py-4">
-            <div class="font-display text-2xl font-bold neon-text sm:text-3xl">{{ projects.length }}</div>
-            <div class="mt-1 font-mono text-[10px] tracking-widest text-slate-500">PROJECTS</div>
+            <div class="font-serif-yozakura text-3xl font-bold tracking-wider neon-text sm:text-4xl">{{ projects.length }}</div>
+            <div class="mt-1 font-mono-cyber text-[10px] tracking-widest text-slate-500">PROJECTS</div>
           </div>
           <RouterLink to="/categories" class="rounded-xl neon-glass neon-border px-3 py-4 transition hover:neon-border-strong">
-            <div class="font-display text-2xl font-bold neon-text sm:text-3xl">{{ categories.length }}</div>
-            <div class="mt-1 font-mono text-[10px] tracking-widest text-slate-500">CATEGORIES</div>
+            <div class="font-serif-yozakura text-3xl font-bold tracking-wider neon-text sm:text-4xl">{{ categories.length }}</div>
+            <div class="mt-1 font-mono-cyber text-[10px] tracking-widest text-slate-500">CATEGORIES</div>
           </RouterLink>
           <div class="rounded-xl neon-glass neon-border px-3 py-4">
-            <div class="font-display text-base font-bold leading-8 neon-text sm:text-xl sm:leading-9">
+            <div class="font-mono-cyber text-sm font-semibold leading-9 neon-text sm:text-lg sm:leading-10">
               {{ latest ? formatDate(latest.deployDate) : '—' }}
             </div>
-            <div class="mt-1 font-mono text-[10px] tracking-widest text-slate-500">LATEST DEPLOY</div>
+            <div class="mt-1 font-mono-cyber text-[10px] tracking-widest text-slate-500">LATEST DEPLOY</div>
           </div>
         </div>
 
-        <div class="mt-14 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-neon/50">
+        <div class="mt-14 flex flex-col items-center gap-2 font-mono-cyber text-[10px] tracking-[0.3em] text-neon/50">
           SCROLL
           <span class="h-10 w-px animate-pulse bg-gradient-to-b from-neon-soft via-sakura-soft/60 to-transparent" />
         </div>
@@ -167,7 +170,7 @@ onBeforeUnmount(() => mm?.revert())
               </svg>
             </div>
             <div
-              class="mb-3 font-mono text-xs tracking-widest md:absolute md:top-7 md:mb-0"
+              class="mb-3 font-mono-cyber text-xs tracking-widest md:absolute md:top-7 md:mb-0"
               :class="[
                 sideOf(index) === 'left' ? 'md:left-[calc(50%+2rem)]' : 'md:right-[calc(50%+2rem)] md:text-right',
                 project.deployDate ? 'text-neon/70' : 'text-sakura-soft',

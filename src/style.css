@@ -17,9 +17,18 @@
   --color-sakura: #f472b6;
   --color-sakura-soft: #fda4af;
 
-  --font-display: 'Orbitron', 'Noto Sans KR', system-ui, sans-serif;
-  --font-sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* ───── 한·일·영 타이포그래피 ───── */
+  /* 제목: 영문은 Cormorant Garamond, 일본어는 Shippori Mincho, 한글은 Noto Serif KR 로 자연스럽게 폴백 */
+  --font-serif-yozakura: 'Cormorant Garamond', 'Shippori Mincho', 'Noto Serif KR', serif;
+  /* 본문·버튼: 한글/영문은 Pretendard, 일본어는 Noto Sans JP */
+  --font-sans-clean: 'Pretendard', 'Noto Sans JP', sans-serif;
+  /* 메타데이터·날짜·태그·카운터 */
+  --font-mono-cyber: 'JetBrains Mono', monospace;
+
+  /* 기존 클래스(font-display / font-sans / font-mono) 호환 별칭 */
+  --font-display: var(--font-serif-yozakura);
+  --font-sans: var(--font-sans-clean);
+  --font-mono: var(--font-mono-cyber);
 }
 
 /* ───────────── Neon glow utilities ───────────── */
@@ -38,6 +47,14 @@
     0 0 36px rgb(56 189 248 / 0.6),
     0 0 64px rgb(244 114 182 / 0.22);
 }
+/* 밤벚꽃 간판: 세리프 제목용 은은한 연한 파랑 네온 발광 (font-serif-yozakura + tracking-wider 와 함께) */
+@utility yozakura-title {
+  text-shadow:
+    0 0 1px rgb(224 242 254 / 0.6),
+    0 0 10px rgb(125 211 252 / 0.45),
+    0 0 26px rgb(56 189 248 / 0.22);
+}
+
 @utility sakura-text {
   color: var(--color-sakura-soft);
   text-shadow:
@@ -77,7 +94,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans text-slate-300 antialiased;
+    @apply font-sans-clean text-slate-300 antialiased;
     min-height: 100vh;
     background:
       /* 한지(Washi) 섬유 노이즈 */
